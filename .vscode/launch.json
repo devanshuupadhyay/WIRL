@@ -1,0 +1,46 @@
+{
+  // ============================================
+  // VS Code Debug Configurations for WIRL
+  // --------------------------------------------
+  // Run from the "Run and Debug" sidebar.
+  // Works once frontend/backend are scaffolded.
+  // ============================================
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Debug Nuxt (frontend)
+      "name": "Nuxt Dev",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      // Debug FastAPI (backend)
+      "name": "Uvicorn",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.main:app",          // import path to FastAPI instance
+        "--reload",              // auto-reload on code changes
+        "--host", "0.0.0.0",     // expose to all interfaces
+        "--port", "8000"         // dev port
+      ],
+      "jinja": true,
+      "justMyCode": true,
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      // Run both frontend and backend in one click
+      "name": "Dev: Nuxt + Uvicorn",
+      "configurations": ["Nuxt Dev", "Uvicorn"]
+    }
+  ]
+}

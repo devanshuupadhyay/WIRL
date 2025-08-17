@@ -1,0 +1,60 @@
+version: "3.9"
+
+# ==========================================
+# Local Infrastructure for WIRL
+# ------------------------------------------
+# This file defines local dev dependencies:
+# - Postgres (database)
+# - Redis (cache, background jobs)
+# - Meilisearch (search engine)
+#
+# All services share .secrets/.env for config.
+# ==========================================
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: wirl_postgres
+    restart: unless-stopped
+    ports:
+      # Map host port -> container port
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      # Persist Postgres data locally
+      - pgdata:/var/lib/postgresql/data
+    env_file:
+      - ./.secrets/.env
+
+  redis:
+    image: redis:7
+    container_name: wirl_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    env_file:
+      - ./.secrets/.env
+
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: wirl_meilisearch
+    restart: unless-stopped
+    ports:
+      - "${MEILI_PORT:-7700}:7700"
+    environment:
+      MEILI_ENV: development # dev mode: faster indexing
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+    volumes:
+      # Persist Meili index data
+      - meilidata:/meili_data
+    env_file:
+      - ./.secrets/.env
+
+# Named volumes = persistent storage
+volumes:
+  pgdata:
+  meilidata:

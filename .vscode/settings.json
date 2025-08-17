@@ -1,0 +1,38 @@
+{
+  // Formatting
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode", // Prettier for JS/TS/Vue
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter" // Black for Python
+  },
+
+  // ESLint integration
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+    "vue"
+  ],
+  "eslint.alwaysShowStatus": true,
+
+  // Tailwind IntelliSense
+  "tailwindCSS.includeLanguages": {
+    "vue": "html",
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["class\\s*:\\s*['\"`]([^'\"`]*)['\"`]", 1]
+  ],
+
+  // i18n Ally (for translations)
+  "i18n-ally.localesPaths": ["frontend/locales"],
+  "i18n-ally.keystyle": "nested",
+  "i18n-ally.sourceLanguage": "en",
+  "i18n-ally.enabledFrameworks": ["vue"],
+
+  // Misc UX
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}
